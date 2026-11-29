@@ -202,7 +202,11 @@ def format_post(text: str, title: str, url: str, limit: int) -> str:
     body = NEWS_PREFIX.sub("", body).strip()
     if not body:
         return ""
-    footer = f"\n\n📡 {html.escape(title)} - <a href='{html.escape(url)}'>Подписаться</a>"
+    footer = (
+        f"\n\n📡 {html.escape(title)} - <a href='{html.escape(url)}'>Подписаться</a>"
+        "\n🌐 VPN и обход бс - "
+        "<a href='https://t.me/wisekeys_bot?start=partner_liFrxZ0009j4PVmpm9F1hWK08qI'>тык</a>"
+    )
     budget = limit - utf16_length(f"{status} {footer}")
 
     words = list(re.finditer(r"\S+", body))

@@ -217,7 +217,9 @@ class DeliveryTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(payload["chat_id"], "@Dozor_Ru_RF")
         self.assertTrue(payload["disable_web_page_preview"])
         self.assertEqual(payload["text"], "🟡 Опасность по БПЛА.\n\n📡 Дозор.ру | Вся Россия - "
-                         "<a href='https://t.me/Dozor_Ru_RF'>Подписаться</a>")
+                         "<a href='https://t.me/Dozor_Ru_RF'>Подписаться</a>\n"
+                         "🌐 VPN и обход бс - "
+                         "<a href='https://t.me/wisekeys_bot?start=partner_liFrxZ0009j4PVmpm9F1hWK08qI'>тык</a>")
 
     async def test_reply_after_restart_and_duplicate_suppression(self):
         alert = post(10, text="Опасность по БПЛА.")
@@ -286,6 +288,7 @@ class DeliveryTests(unittest.IsolatedAsyncioTestCase):
         self.http.assert_called_once()
         self.assertTrue(self.http.call_args.args[0].endswith("/sendVideo"))
         self.assertIn("video", self.http.call_args.kwargs["files"])
+        self.assertTrue(self.http.call_args.kwargs["data"]["caption"].endswith(">тык</a>"))
         self.assertTrue(media.closed)
         self.assertEqual(self.new_bot().state.reply_to(1)["message_id"], 77)
 
