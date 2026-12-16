@@ -83,6 +83,15 @@ class EditorialTests(unittest.TestCase):
         text = "Кипит работа ПВО, беспилотник сбит. Около города обошлось без последствий."
         self.assertEqual(clean_post(text), text)
 
+    def test_pyrogram_emoji_and_entity_offsets(self):
+        from pyrogram.types.messages_and_media.message import Str
+        for marker in ("🔴", "🟡", "🟢", "⚪️", "⚪ Тест 🔴"):
+            raw = marker + " Проверка"
+            self.assertEqual(clean_post(Str(raw)), raw)
+            post = raw + "\nСписок каналов по регионам:\nМосква"
+            self.assertEqual(clean_post(Str(post), [link(post, "Москва", "https://t.me/other")]), raw)
+            self.assertEqual(clean_post(Str(raw + " конец"), [link(raw, "Проверка", "https://t.me/other")]), "")
+
     def test_hidden_body_links_use_original_offsets(self):
         text = "\ufeff🚨 В регионе тревога. Подробнее\r\nПВО работает.\r\n@vrv_radar"
         hidden = link(text, "Подробнее", "https://other.example/offer")

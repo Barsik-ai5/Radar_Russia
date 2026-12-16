@@ -116,6 +116,8 @@ def is_source_link(url: str, source: str) -> bool:
 
 
 def clean_post(raw: str, entities=(), source: str = "vrv_radar") -> str:
+    # Pyrogram Str indexes UTF-16 units. Normalize to Python indexing before any slices.
+    raw = str(raw or "")
     if not raw or is_map_announcement(raw):
         return ""
     # Resolve Telegram offsets before masking the footer, then keep links in the remaining text.
