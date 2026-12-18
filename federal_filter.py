@@ -6,6 +6,7 @@ import html
 import re
 from urllib.parse import urlsplit
 
+from summary_filter import is_multi_region_drone_summary
 from source_map import is_map_announcement, mask_map_promotion
 
 INVISIBLE = dict.fromkeys(map(ord, "\u200b\ufeff"))
@@ -118,7 +119,7 @@ def is_source_link(url: str, source: str) -> bool:
 def clean_post(raw: str, entities=(), source: str = "vrv_radar") -> str:
     # Pyrogram Str indexes UTF-16 units. Normalize to Python indexing before any slices.
     raw = str(raw or "")
-    if not raw or is_map_announcement(raw):
+    if not raw or is_map_announcement(raw) or is_multi_region_drone_summary(raw):
         return ""
     # Resolve Telegram offsets before masking the footer, then keep links in the remaining text.
     links = entity_links(raw, entities)
